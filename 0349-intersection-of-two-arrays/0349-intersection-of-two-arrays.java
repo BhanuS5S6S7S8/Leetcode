@@ -1,20 +1,21 @@
 class Solution {
     public int[] intersection(int[] nums1, int[] nums2) {
-        HashMap<Integer , Integer> hm = new HashMap<>() ; 
-        for(int i : nums1 ){
-            hm.put(i , hm.getOrDefault(i,0) +1 ) ; 
+        int[] ans = new int[nums1.length] ; 
+        int k = 0 ; 
+        HashSet<Integer> hs1 = new HashSet<>() ; 
+        HashSet<Integer> hs2 = new HashSet<>() ; 
+        for(int i = 0 ; i < nums1.length ; i++){
+            hs1.add(nums1[i]) ; 
         }
-        Set<Integer> st = new HashSet<>() ; 
         for(int i = 0 ; i < nums2.length ; i++){
-            if(hm.containsKey(nums2[i])){
-                st.add(nums2[i]) ; 
-            }
+            hs2.add(nums2[i]) ; 
         }
-        int[] ans = new int[st.size()];
-        int index = 0;
-        for (int num : st) {
-            ans[index++] = num;
+        for(int num : hs1){
+            if(hs2.contains(num)){
+                ans[k] = num ;
+                k++ ;  
+            } 
         }
-        return ans;
+        return Arrays.copyOf(ans , k) ; 
     }
 }
